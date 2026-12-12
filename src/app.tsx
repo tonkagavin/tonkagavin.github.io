@@ -121,10 +121,10 @@ export default function App() {
                 >
                   <div className="mb-6">
                     <p className="mb-2 font-mono text-[12px] font-semibold tracking-[.18em] text-violet-300">
-                      01 / PROJECTS
+                      /PROJECTS
                     </p>
                     <h2 id="projects-title" className="text-3xl font-bold tracking-tight text-white sm:text-[42px]">
-                      Selected work<span className="text-violet-400">.</span>
+                      Selected work<span className="text-violet-400"></span>
                     </h2>
                     <p className="mt-2 text-[15px] text-slate-300">
                       From NC State research and hackathon winners to independent AI software.
@@ -157,7 +157,7 @@ export default function App() {
                       </p>
                       <h1 className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-6xl">
                         {profileData.fullName}
-                        <span className="text-violet-400">.</span>
+                        <span className="text-violet-400"></span>
                       </h1>
                       <p className="mt-3 text-lg font-medium text-violet-200">{profileData.education.degree}</p>
                       <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-slate-300">

@@ -20,7 +20,7 @@ describe('Gavin McKay AI Engineer Portfolio', () => {
   it('renders the hero, selected work gateways with Tuffy Wolf artwork, and About portrait', () => {
     render(<App />);
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Gavin\s*McKay\./);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Gavin\s*McKay\.?/);
     expect(screen.getByTestId('tuffy-wolf-artwork')).toBeInTheDocument();
     expect(screen.getByTestId('personal-splash-artwork')).toBeInTheDocument();
 
@@ -47,12 +47,15 @@ describe('Gavin McKay AI Engineer Portfolio', () => {
     expect(screen.getByText('CogniShift')).toBeInTheDocument();
     expect(screen.getByText('DownUnder')).toBeInTheDocument();
     expect(screen.getByText('Neurotech AAC & BCI Suite')).toBeInTheDocument();
+    expect(screen.getByText('AI Agent & Autonomous Robot Cleaner')).toBeInTheDocument();
+    expect(screen.getByText('WolfCafe')).toBeInTheDocument();
+    expect(screen.getByText('Bit-Shifting Zip Compressor')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Back to home/i }));
     expect(screen.getByRole('heading', { name: /Selected work/i })).toBeInTheDocument();
   });
 
-  it('navigates to Personal Projects and preserves all existing personal projects with updated CageIntel metrics', async () => {
+  it('navigates to Personal Projects and separates active projects from Archive & Older Projects', async () => {
     const user = userEvent.setup();
     render(<App />);
 
@@ -60,10 +63,14 @@ describe('Gavin McKay AI Engineer Portfolio', () => {
 
     expect(screen.getByText('CageIntel')).toBeInTheDocument();
     expect(screen.getAllByText(/100\+ Beta Users/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('CourtVision')).toBeInTheDocument();
+    expect(screen.getByText('Hypr Wallpaper')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Archive & Older Projects/i })).toBeInTheDocument();
     expect(screen.getByText('Password Manager')).toBeInTheDocument();
+    expect(screen.getByText('Bitcoin Scraper')).toBeInTheDocument();
     expect(screen.getByText('Space Invaders')).toBeInTheDocument();
     expect(screen.getByText('Email Spam Classifier')).toBeInTheDocument();
-    expect(projects.filter((item) => item.group === 'personal')).toHaveLength(4);
+    expect(projects.filter((item) => item.group === 'personal')).toHaveLength(7);
   });
 
   it('navigates to Résumé tab with all resume download links, Tech Stack, Organizations, and updated SaNDAI & Vantaca experience', async () => {

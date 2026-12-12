@@ -1,12 +1,15 @@
 export type ProjectGroupId = 'school' | 'personal';
+export type SchoolSubgroupId = 'course' | 'org';
 
 export interface ProjectItem {
   id: string;
   group: ProjectGroupId;
+  subgroup?: SchoolSubgroupId;
   title: string;
   category: string;
   period: string;
   award?: string;
+  deprecated?: boolean;
   description: string;
   highlights: string[];
   tech: string[];
@@ -169,6 +172,7 @@ export const projects: ProjectItem[] = [
   {
     id: 'elroi-ux-redesign',
     group: 'school',
+    subgroup: 'course',
     title: 'UX Redesign for Elroi.ai',
     category: 'CSC 454: Human-Computer Interaction',
     period: 'Sep – Dec 2026',
@@ -183,6 +187,7 @@ export const projects: ProjectItem[] = [
   {
     id: 'cognishift',
     group: 'school',
+    subgroup: 'org',
     title: 'CogniShift',
     category: 'Brain-Computer Interface',
     period: 'April 2026',
@@ -199,6 +204,7 @@ export const projects: ProjectItem[] = [
   {
     id: 'down-under',
     group: 'school',
+    subgroup: 'org',
     title: 'DownUnder',
     category: 'Health-Tech MVP',
     period: 'March 2026 – Present',
@@ -215,6 +221,7 @@ export const projects: ProjectItem[] = [
   {
     id: 'neurotech-aac',
     group: 'school',
+    subgroup: 'org',
     title: 'Neurotech AAC & BCI Suite',
     category: 'Assistive Technology · NC State Neurotech',
     period: 'Sep 2025 – Sep 2026',
@@ -225,6 +232,72 @@ export const projects: ProjectItem[] = [
       'Designed EEG denoising and classification pipelines for real-time digital and physical BCI control.',
     ],
     tech: ['Python', 'PyTorch', 'OpenCV', 'EEG', 'Eye-Tracking', 'ML Classification'],
+  },
+  {
+    id: 'csc411-ai-agent',
+    group: 'school',
+    subgroup: 'course',
+    title: 'AI Agent & Autonomous Robot Cleaner',
+    category: 'CSC 411: Introduction to Artificial Intelligence',
+    period: 'Jan – May 2026',
+    description:
+      'Built an AI agent from scratch using LangChain alongside a semester-long autonomous robot cleaner where we tested different shortest-path algorithms to travel tile-to-tile and clean every tile.',
+    highlights: [
+      'Engineered an AI agent from scratch with LangChain for structured reasoning and tool execution.',
+      'Iteratively tested and compared multiple shortest-path algorithms across the Spring 2026 semester to guarantee full tile coverage.',
+    ],
+    tech: ['Python', 'LangChain', 'AI Agents', 'Shortest-Path Algorithms', 'Search & Heuristics'],
+  },
+  {
+    id: 'csc326-wolfcafe',
+    group: 'school',
+    subgroup: 'course',
+    title: 'WolfCafe',
+    category: 'CSC 326: Software Engineering',
+    period: 'Aug – Nov 2026',
+    award: 'Individual OBP Selected for Team Codebase',
+    description:
+      'Full-stack coffee shop management system built collaboratively using industry software engineering practices, RESTful APIs, and automated testing.',
+    highlights: [
+      'Completed the individual Onboarding Project (OBP) phase — my OBP was chosen by the team to move forward as the foundation for the full team project.',
+      'Developed full-stack ordering, inventory, and recipe management features with unit/integration testing and CI in an Agile workflow.',
+    ],
+    tech: ['Java', 'Spring Boot', 'React', 'REST APIs', 'SQL', 'Testing & QA'],
+  },
+  {
+    id: 'csc230-zip-compressor',
+    group: 'school',
+    subgroup: 'course',
+    title: 'Bit-Shifting Zip Compressor',
+    category: 'CSC 230: C & Software Tools',
+    period: 'April 2026',
+    award: '99 / 100 Grade',
+    description:
+      'Low-level file compression utility engineered with C, Bash, and Assembly using bitwise and bit-shifting operations.',
+    highlights: [
+      'Implemented bit-level packing and unpacking routines in C and Assembly to compress binary data efficiently.',
+      'Automated build and test verification with Bash scripts, earning a 99/100.',
+    ],
+    tech: ['C', 'Bash', 'Assembly', 'Bit Manipulation'],
+  },
+  {
+    id: 'csc316-user-activity-log-manager',
+    group: 'school',
+    subgroup: 'course',
+    title: 'User Activity Log Manager',
+    category: 'CSC 316: Data Structures and Algorithms · Group project with my dear friend Rome Carter',
+    period: 'Sep – Dec 2024',
+    description:
+      'A Java command-line tool that reads user activity logs for a healthcare system (PackHealth) and lets you view, sort, and report on log entries by date, hour, and activity frequency. Built to apply the data structures and algorithms from CSC 316.',
+    highlights: [
+      'Implemented an unordered Map ADT on an array-based self-organizing list to count activity frequencies.',
+      'Ranked activities by frequency with bubble sort, and planned randomized quicksort (average O(n log n)) for ordering entries by date and time.',
+      'Used the Singleton pattern so one UserActivityLogManager owns all log data, avoiding fragmented or inconsistent logs.',
+      'Used the Strategy pattern (LogSorter interface with DateSorter and HourSorter) so new sorting criteria can be added without changing the manager.',
+      'Modeled the data with LogEntry and TimeStamp (nested Date and Time) classes.',
+      'Wrote a system test plan covering invalid date formats, out-of-range months/days, dates with no activity, valid dates, and invalid hours, using equivalence-class, boundary-value, and exception testing.',
+    ],
+    tech: ['Java', 'Data Structures', 'Algorithms', 'Design Patterns', 'Testing'],
   },
   {
     id: 'cageintel',
@@ -243,11 +316,41 @@ export const projects: ProjectItem[] = [
     demoUrl: 'https://mailchi.mp/b93b67b9b840/cageintel-pre-launch-waitlist',
   },
   {
+    id: 'courtvision',
+    group: 'personal',
+    title: 'CourtVision',
+    category: 'Sports Analytics & AI',
+    period: 'Personal Project',
+    description:
+      'Basketball analytics and computer-vision / AI project built to analyze game data and surface actionable court insights.',
+    highlights: [
+      'Designed data workflows and modeling for basketball performance analysis.',
+    ],
+    tech: ['Python', 'Machine Learning', 'Data Modeling'],
+    githubUrl: 'https://github.com/tonkagavin',
+  },
+  {
+    id: 'hypr-wallpaper',
+    group: 'personal',
+    title: 'Hypr Wallpaper',
+    category: 'Linux / Hyprland Utility',
+    period: 'Personal Project',
+    description:
+      'Bash script for Garuda Linux and the Hyprland window manager that provides an easier experience when selecting wallpapers — regardless of how many monitors you have.',
+    highlights: [
+      'Streamlines multi-monitor wallpaper selection and application on Hyprland in Garuda Linux.',
+      'Eliminates manual per-display config edits with a clean Bash workflow.',
+    ],
+    tech: ['Bash', 'Garuda Linux', 'Hyprland', 'Linux System Admin'],
+    githubUrl: 'https://github.com/tonkagavin',
+  },
+  {
     id: 'password-manager',
     group: 'personal',
     title: 'Password Manager',
     category: 'Desktop Security',
     period: '2022 – 2023',
+    deprecated: true,
     description:
       'Python-based local password database application backed by MySQL with SHA-256 encryption, master-password access, and a secure password generator.',
     highlights: [
@@ -258,11 +361,27 @@ export const projects: ProjectItem[] = [
     githubUrl: 'https://github.com/tonkagavin/Password-Manager',
   },
   {
+    id: 'bitcoin-scraper',
+    group: 'personal',
+    title: 'Bitcoin Scraper',
+    category: 'Web Scraping',
+    period: '2022',
+    deprecated: true,
+    description:
+      'Early Python web scraper built to collect and track Bitcoin price and market data.',
+    highlights: [
+      'Automated extraction of live Bitcoin market data using Python scraping tools.',
+    ],
+    tech: ['Python', 'Web Scraping'],
+    githubUrl: 'https://github.com/tonkagavin',
+  },
+  {
     id: 'space-invaders',
     group: 'personal',
     title: 'Space Invaders',
     category: 'Game Development',
-    period: 'Personal Project',
+    period: '2021 – 2022',
+    deprecated: true,
     description:
       'Classic top-down arcade Space Invaders game built from scratch in Python with pygame.',
     highlights: [
@@ -276,7 +395,8 @@ export const projects: ProjectItem[] = [
     group: 'personal',
     title: 'Email Spam Classifier',
     category: 'Applied Machine Learning',
-    period: 'Personal Project',
+    period: 'September 2023',
+    deprecated: true,
     description:
       'Desktop utility built for a former employer to classify incoming emails as spam or legitimate messages.',
     highlights: [

@@ -3,10 +3,16 @@ import { motion, useReducedMotion } from 'motion/react';
 import { playWolfHowl } from '../utils/playWolfHowl';
 import {
   Activity,
+  Archive,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  Bitcoin,
+  Bot,
   Brain,
+  ClipboardList,
+  Coffee,
+  Cpu,
   ExternalLink,
   FlaskConical,
   Gamepad2,
@@ -15,6 +21,7 @@ import {
   HeartPulse,
   Lock,
   MailCheck,
+  Monitor,
   ShieldCheck,
   Trophy,
 } from 'lucide-react';
@@ -39,8 +46,15 @@ const projectIcons: Record<string, typeof Brain> = {
   cognishift: Brain,
   'down-under': HeartPulse,
   'neurotech-aac': Activity,
+  'csc411-ai-agent': Bot,
+  'csc326-wolfcafe': Coffee,
+  'csc230-zip-compressor': Cpu,
+  'csc316-user-activity-log-manager': ClipboardList,
   cageintel: Trophy,
+  courtvision: Trophy,
+  'hypr-wallpaper': Monitor,
   'password-manager': Lock,
+  'bitcoin-scraper': Bitcoin,
   'space-invaders': Gamepad2,
   'email-spam-classifier': MailCheck,
 };
@@ -99,12 +113,84 @@ export function Projects({ group, onBack }: { group: ProjectGroupId; onBack: () 
   const items = getProjectsByGroup(group);
   const reducedMotion = useReducedMotion();
   const [howlCount, setHowlCount] = useState(group === 'school' ? 1 : 0);
+  const [schoolFilter, setSchoolFilter] = useState<'all' | 'course' | 'org'>('all');
 
   function triggerHowl() {
     if (group !== 'school') return;
     setHowlCount((count) => count + 1);
     playWolfHowl();
   }
+
+  const courseItems = items.filter((project) => project.subgroup === 'course');
+  const orgItems = items.filter((project) => project.subgroup === 'org');
+
+  const renderActiveCard = (project: ProjectItem) => {
+    const Icon = projectIcons[project.id] ?? FlaskConical;
+    return (
+      <article
+        key={project.id}
+        className="flex flex-col items-start rounded-xl border border-[#30334c] bg-[#111525] p-5 sm:p-6"
+      >
+        <div className="mb-4 flex w-full items-start justify-between gap-3">
+          <div className={`grid size-11 place-items-center rounded-lg border ${badge} ${color}`}>
+            <Icon size={21} aria-hidden="true" />
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[12px] text-slate-400">{project.period}</span>
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} GitHub repository`}
+                className={`grid size-9 place-items-center rounded-md border border-[#30334c] text-slate-300 transition-colors hover:border-violet-400/60 hover:text-white ${focusRing}`}
+              >
+                <Github size={16} aria-hidden="true" />
+              </a>
+            )}
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} live link`}
+                className={`grid size-9 place-items-center rounded-md border border-[#30334c] text-slate-300 transition-colors hover:border-violet-400/60 hover:text-white ${focusRing}`}
+              >
+                <ExternalLink size={16} aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        </div>
+
+        <p className={`font-mono text-[13px] ${color}`}>{project.category}</p>
+        <h3 className="mt-1 text-[23px] font-bold tracking-tight text-white">{project.title}</h3>
+        {project.award && (
+          <p className="mt-2 rounded-md border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 font-mono text-[12px] text-amber-200">
+            {project.award}
+          </p>
+        )}
+        <p className="mt-3 max-w-[56ch] text-[15px] leading-relaxed text-slate-300">{project.description}</p>
+        <ul className="mt-3 mb-5 space-y-1.5 text-[14px] leading-relaxed text-slate-300/90">
+          {project.highlights.map((highlight) => (
+            <li key={highlight} className="flex items-start gap-2">
+              <span className={`mt-1.5 size-1.5 shrink-0 rounded-full ${group === 'school' ? 'bg-red-400' : 'bg-fuchsia-400'}`} />
+              <span>{highlight}</span>
+            </li>
+          ))}
+        </ul>
+        <ul aria-label="Technologies" className="mt-auto flex flex-wrap gap-2">
+          {project.tech.map((tool) => (
+            <li
+              key={tool}
+              className="rounded-full border border-[#343a56] bg-[#1b2036] px-2.5 py-1 text-[12px] text-slate-200"
+            >
+              {tool}
+            </li>
+          ))}
+        </ul>
+      </article>
+    );
+  };
 
   return (
     <motion.section
@@ -145,82 +231,146 @@ export function Projects({ group, onBack }: { group: ProjectGroupId; onBack: () 
         </div>
       </div>
 
-      <div className="mt-9 mb-5 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Projects</h2>
-        <span className={`rounded-full border px-3 py-1 font-mono text-[12px] ${badge} ${color}`}>
-          {formatCountLabel(items.length)}
-        </span>
-      </div>
+      {group === 'school' ? (
+        <div className="mt-9 space-y-10">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div role="group" aria-label="Filter school projects" className="inline-flex flex-wrap gap-2 rounded-xl border border-[#30334c] bg-[#0e1220] p-1.5">
+              {[
+                { id: 'all' as const, label: `All (${items.length})` },
+                { id: 'course' as const, label: `Course Projects (${courseItems.length})` },
+                { id: 'org' as const, label: `Organizations & Hackathons (${orgItems.length})` },
+              ].map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() => setSchoolFilter(option.id)}
+                  className={`min-h-[38px] cursor-pointer rounded-lg px-3.5 text-sm font-medium transition-colors ${
+                    schoolFilter === option.id
+                      ? 'bg-[#cc0000]/85 text-white shadow-sm'
+                      : 'text-slate-300 hover:bg-[#1a1f36] hover:text-white'
+                  } ${focusRing}`}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        {items.map((project) => {
-          const Icon = projectIcons[project.id] ?? FlaskConical;
-          return (
-            <article
-              key={project.id}
-              className="flex flex-col items-start rounded-xl border border-[#30334c] bg-[#111525] p-5 sm:p-6"
-            >
-              <div className="mb-4 flex w-full items-start justify-between gap-3">
-                <div className={`grid size-11 place-items-center rounded-lg border ${badge} ${color}`}>
-                  <Icon size={21} aria-hidden="true" />
+          {(schoolFilter === 'all' || schoolFilter === 'course') && (
+            <div>
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Course Projects</h2>
+                  <p className="mt-1 text-sm text-slate-400">NC State Computer Science coursework</p>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="font-mono text-[12px] text-slate-400">{project.period}</span>
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${project.title} GitHub repository`}
-                      className={`grid size-9 place-items-center rounded-md border border-[#30334c] text-slate-300 transition-colors hover:border-violet-400/60 hover:text-white ${focusRing}`}
-                    >
-                      <Github size={16} aria-hidden="true" />
-                    </a>
-                  )}
-                  {project.demoUrl && (
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${project.title} live link`}
-                      className={`grid size-9 place-items-center rounded-md border border-[#30334c] text-slate-300 transition-colors hover:border-violet-400/60 hover:text-white ${focusRing}`}
-                    >
-                      <ExternalLink size={16} aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
+                <span className={`rounded-full border px-3 py-1 font-mono text-[12px] ${badge} ${color}`}>
+                  {formatCountLabel(courseItems.length)}
+                </span>
               </div>
+              <div className="grid gap-4 md:grid-cols-2">
+                {courseItems.map(renderActiveCard)}
+              </div>
+            </div>
+          )}
 
-              <p className={`font-mono text-[13px] ${color}`}>{project.category}</p>
-              <h3 className="mt-1 text-[23px] font-bold tracking-tight text-white">{project.title}</h3>
-              {project.award && (
-                <p className="mt-2 rounded-md border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 font-mono text-[12px] text-amber-200">
-                  {project.award}
-                </p>
-              )}
-              <p className="mt-3 max-w-[56ch] text-[15px] leading-relaxed text-slate-300">{project.description}</p>
-              <ul className="mt-3 mb-5 space-y-1.5 text-[14px] leading-relaxed text-slate-300/90">
-                {project.highlights.map((highlight) => (
-                  <li key={highlight} className="flex items-start gap-2">
-                    <span className={`mt-1.5 size-1.5 shrink-0 rounded-full ${group === 'school' ? 'bg-red-400' : 'bg-fuchsia-400'}`} />
-                    <span>{highlight}</span>
-                  </li>
-                ))}
-              </ul>
-              <ul aria-label="Technologies" className="mt-auto flex flex-wrap gap-2">
-                {project.tech.map((tool) => (
-                  <li
-                    key={tool}
-                    className="rounded-full border border-[#343a56] bg-[#1b2036] px-2.5 py-1 text-[12px] text-slate-200"
+          {(schoolFilter === 'all' || schoolFilter === 'org') && (
+            <div className={schoolFilter === 'all' ? 'border-t border-[#242638] pt-9' : ''}>
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                    Organizations &amp; Hackathons
+                  </h2>
+                  <p className="mt-1 text-sm text-slate-400">
+                    Student org engineering, assistive tech, and award-winning hackathon builds
+                  </p>
+                </div>
+                <span className={`rounded-full border px-3 py-1 font-mono text-[12px] ${badge} ${color}`}>
+                  {formatCountLabel(orgItems.length)}
+                </span>
+              </div>
+              <div className="grid gap-4 md:grid-cols-2">
+                {orgItems.map(renderActiveCard)}
+              </div>
+            </div>
+          )}
+        </div>
+      ) : (
+        <>
+          <div className="mt-9 mb-5 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Projects</h2>
+            <span className={`rounded-full border px-3 py-1 font-mono text-[12px] ${badge} ${color}`}>
+              {formatCountLabel(items.filter((project) => !project.deprecated).length)}
+            </span>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            {items.filter((project) => !project.deprecated).map(renderActiveCard)}
+          </div>
+        </>
+      )}
+
+      {items.some((project) => project.deprecated) && (
+        <div className="mt-12 border-t border-[#242638] pt-8">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-slate-200 sm:text-2xl">
+              <Archive size={20} aria-hidden="true" className="text-slate-400" />
+              Archive &amp; Older Projects
+            </h2>
+            <span className="rounded-full border border-slate-600/50 bg-slate-800/60 px-3 py-1 font-mono text-[12px] text-slate-300">
+              Deprecated / Earlier Work
+            </span>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            {items
+              .filter((project) => project.deprecated)
+              .map((project) => {
+                const Icon = projectIcons[project.id] ?? FlaskConical;
+                return (
+                  <article
+                    key={project.id}
+                    className="flex flex-col items-start rounded-xl border border-[#26293d] bg-[#0e1220]/90 p-5 opacity-90 sm:p-6"
                   >
-                    {tool}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          );
-        })}
-      </div>
+                    <div className="mb-4 flex w-full items-start justify-between gap-3">
+                      <div className="grid size-10 place-items-center rounded-lg border border-slate-700/70 bg-slate-800/60 text-slate-300">
+                        <Icon size={19} aria-hidden="true" />
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-[12px] text-slate-400">{project.period}</span>
+                        {project.githubUrl && (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${project.title} GitHub repository`}
+                            className={`grid size-9 place-items-center rounded-md border border-[#30334c] text-slate-300 transition-colors hover:border-violet-400/60 hover:text-white ${focusRing}`}
+                          >
+                            <Github size={16} aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+
+                    <p className="font-mono text-[12px] text-slate-400">{project.category}</p>
+                    <h3 className="mt-1 text-xl font-bold tracking-tight text-slate-100">{project.title}</h3>
+                    <p className="mt-2 mb-4 max-w-[56ch] text-[14px] leading-relaxed text-slate-300/90">
+                      {project.description}
+                    </p>
+                    <ul aria-label="Technologies" className="mt-auto flex flex-wrap gap-2">
+                      {project.tech.map((tool) => (
+                        <li
+                          key={tool}
+                          className="rounded-full border border-[#2c3148] bg-[#161a2c] px-2.5 py-1 text-[12px] text-slate-300"
+                        >
+                          {tool}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                );
+              })}
+          </div>
+        </div>
+      )}
 
       <a
         href={profileData.githubUrl}
