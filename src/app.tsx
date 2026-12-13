@@ -8,6 +8,7 @@ import { Experience } from './components/Experience';
 import { Hero } from './components/Hero';
 import { NeuralBackground } from './components/NeuralBackground';
 import { ProjectGateway, Projects } from './components/Projects';
+import { ScrollToTop } from './components/ScrollToTop';
 import { TechStack } from './components/TechStack';
 import { profileData, projectGroups, resumeFiles } from './data/portfolioData';
 import { playWolfHowl } from './utils/playWolfHowl';
@@ -62,6 +63,7 @@ export default function App() {
           )}
         </AnimatePresence>
         <NeuralBackground />
+        <ScrollToTop />
         <Tabs.Root value={page} onValueChange={openPage} activationMode="manual" className="relative z-10">
           <header className="border-b border-[#202235] bg-[#090b15]/95 backdrop-blur-sm">
             <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-6 px-5 sm:px-8 lg:px-10">

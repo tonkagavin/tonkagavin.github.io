@@ -17,7 +17,7 @@ export function About() {
           viewport={{ once: true }}
           className="mb-16 text-center"
         >
-          <p className="mb-2 font-mono text-[12px] font-semibold tracking-[.18em] text-violet-300">02 / ABOUT</p>
+          <p className="mb-2 font-mono text-[12px] font-semibold tracking-[.18em] text-violet-300">/ABOUTME</p>
           <h2
             id="about-title"
             className="mb-6 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-4xl font-bold text-transparent md:text-5xl"

@@ -241,12 +241,58 @@ export const projects: ProjectItem[] = [
     category: 'CSC 411: Introduction to Artificial Intelligence',
     period: 'Jan – May 2026',
     description:
-      'Built an AI agent from scratch using LangChain alongside a semester-long autonomous robot cleaner where we tested different shortest-path algorithms to travel tile-to-tile and clean every tile.',
+      'Semester-long Java simulation where a cleaning robot navigates a grid of clean, dirty, and impassable tiles. With only nearby tile sensors, the agent chooses move and clean actions each time step to cover the map efficiently under step limits.',
     highlights: [
-      'Engineered an AI agent from scratch with LangChain for structured reasoning and tool execution.',
-      'Iteratively tested and compared multiple shortest-path algorithms across the Spring 2026 semester to guarantee full tile coverage.',
+      'Built sensor-limited cleaning agents that explore obstacle-filled rooms and prioritize dirty tiles without a full global map.',
+      'Compared competing agent strategies across the semester to improve coverage and cleaning efficiency in the shared simulation environment.',
+      'Extended the same agent framework into related AI decision problems—pathfinding, local search, adversarial play, and knowledge-based reasoning.',
     ],
-    tech: ['Python', 'LangChain', 'AI Agents', 'Shortest-Path Algorithms', 'Search & Heuristics'],
+    tech: ['Java', 'AI Agents', 'Search & Heuristics', 'Simulation'],
+  },
+  {
+    id: 'csc422-alda-project',
+    group: 'school',
+    subgroup: 'course',
+    title: 'MNIST Deep Learning & Model Robustness',
+    category: 'CSC 422: Automated Learning and Data Analysis',
+    period: 'Jan – May 2026',
+    description:
+      'Course deep-learning project: train a convolutional network on handwritten digits, experiment with training hyperparameters, then probe the trained model with adversarial perturbations to study robustness.',
+    highlights: [
+      'Trained a PyTorch ConvNet on MNIST and ran controlled experiments across learning rates and batch sizes to compare convergence and test accuracy.',
+      'Evaluated the best checkpoint under gradient-based adversarial attacks to measure how small input perturbations affect predictions.',
+    ],
+    tech: ['Python', 'PyTorch', 'CNN', 'Adversarial ML'],
+  },
+  {
+    id: 'csc342-studentlife-planner',
+    group: 'school',
+    subgroup: 'course',
+    title: 'StudentLife Planner PWA',
+    category: 'CSC 342: Applied Web-based Client-Server Computing · Team N',
+    period: 'Jan – May 2026',
+    description:
+      'Full-stack student planner progressive web app with authenticated calendars, .ics schedule import, classes/assignments/projects, offline queue-and-sync, and web push notifications.',
+    highlights: [
+      'Shipped JWT authentication with bcrypt password hashing and MariaDB ownership checks so users only access their own planner data.',
+      'Implemented service-worker offline viewing with queued writes that replay when connectivity returns, plus push notification support for the final milestone.',
+    ],
+    tech: ['Express', 'REST', 'JWT', 'MariaDB', 'Docker', 'PWA', 'Service Workers', 'Web Push'],
+  },
+  {
+    id: 'csc246-game-server',
+    group: 'school',
+    subgroup: 'course',
+    title: 'Multi-threaded Authenticated Game Server',
+    category: 'CSC 246: Operating Systems',
+    period: 'Jan – May 2026',
+    description:
+      'Semester-long Java TCP client/server for multi-player exploration of a shared 2D map—walls, collectible gold, and other players—with concurrency, challenge-handshake authentication, and synchronized shared state.',
+    highlights: [
+      'Built a multi-threaded TCP server and matching client so multiple players can explore the same map concurrently.',
+      'Added RSA challenge-handshake authentication and session-key communication after login, with careful synchronization around shared game state.',
+    ],
+    tech: ['Java', 'TCP Sockets', 'Multithreading', 'RSA', 'Synchronization'],
   },
   {
     id: 'csc326-wolfcafe',
@@ -270,7 +316,7 @@ export const projects: ProjectItem[] = [
     subgroup: 'course',
     title: 'Bit-Shifting Zip Compressor',
     category: 'CSC 230: C & Software Tools',
-    period: 'April 2026',
+    period: 'Nov 2025',
     award: '99 / 100 Grade',
     description:
       'Low-level file compression utility engineered with C, Bash, and Assembly using bitwise and bit-shifting operations.',

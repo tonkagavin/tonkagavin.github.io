@@ -107,7 +107,7 @@ export function Contact() {
           viewport={{ once: true }}
           className="mb-16 text-center"
         >
-          <p className="mb-2 font-mono text-[12px] font-semibold tracking-[.18em] text-violet-300">03 / CONTACT</p>
+          <p className="mb-2 font-mono text-[12px] font-semibold tracking-[.18em] text-violet-300">/CONTACT</p>
           <h2
             id="contact-title"
             className="mb-4 bg-gradient-to-r from-blue-400 to-green-400 bg-clip-text text-4xl font-bold text-transparent md:text-5xl"

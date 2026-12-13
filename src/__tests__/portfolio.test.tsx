@@ -48,6 +48,9 @@ describe('Gavin McKay AI Engineer Portfolio', () => {
     expect(screen.getByText('DownUnder')).toBeInTheDocument();
     expect(screen.getByText('Neurotech AAC & BCI Suite')).toBeInTheDocument();
     expect(screen.getByText('AI Agent & Autonomous Robot Cleaner')).toBeInTheDocument();
+    expect(screen.getByText('MNIST Deep Learning & Model Robustness')).toBeInTheDocument();
+    expect(screen.getByText('StudentLife Planner PWA')).toBeInTheDocument();
+    expect(screen.getByText('Multi-threaded Authenticated Game Server')).toBeInTheDocument();
     expect(screen.getByText('WolfCafe')).toBeInTheDocument();
     expect(screen.getByText('Bit-Shifting Zip Compressor')).toBeInTheDocument();
 
@@ -96,6 +99,28 @@ describe('Gavin McKay AI Engineer Portfolio', () => {
       expect(link).toHaveAttribute('href', file.href);
       expect(link).toHaveAttribute('download');
     }
+  });
+
+  it('shows a scroll-to-top control after scrolling down and returns to the top on click', async () => {
+    const user = userEvent.setup();
+    const scrollTo = vi.fn();
+    window.scrollTo = scrollTo;
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 0, writable: true });
+
+    render(<App />);
+    expect(screen.queryByRole('button', { name: /Scroll to top/i })).not.toBeInTheDocument();
+
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 500, writable: true });
+    fireEvent.scroll(window);
+
+    const scrollTopButton = await screen.findByRole('button', { name: /Scroll to top/i });
+    await user.click(scrollTopButton);
+
+    expect(scrollTo).toHaveBeenCalledWith(
+      expect.objectContaining({
+        top: 0,
+      })
+    );
   });
 
   it('validates empty contact form fields before attempting EmailJS submission', async () => {
