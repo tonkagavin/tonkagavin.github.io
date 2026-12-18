@@ -236,6 +236,7 @@
     @apply bg-background text-foreground;
     background-color: var(--theme-app-bg);
     color: var(--theme-text-main);
+    -ms-overflow-style: none;
   }
 }
 
@@ -296,6 +297,14 @@
 
 html {
   font-size: var(--font-size);
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 @keyframes shellContentSpring {

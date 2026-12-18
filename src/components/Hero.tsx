@@ -17,9 +17,7 @@ export function Hero({ onProjects, onResume }: HeroProps) {
         <h1 className="text-[clamp(3.5rem,8vw,7.45rem)] leading-[.95] font-bold tracking-[-.075em] text-white">
           {profileData.firstName}
           <br />
-          <span className="bg-gradient-to-r from-[#9ab9ff] via-[#b99bff] to-[#eea6ed] bg-clip-text pr-2 text-transparent">
-            {profileData.lastName}
-          </span>
+          <span className="pr-2 text-[#d4bfff]">{profileData.lastName}</span>
         </h1>
         <p className="mt-6 max-w-[490px] text-[17px] leading-[1.7] text-slate-300 sm:text-[18px]">
           {profileData.heroSummary}
